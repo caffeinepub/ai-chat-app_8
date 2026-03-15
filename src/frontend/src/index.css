@@ -1,0 +1,127 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme — warm charcoal palette with amber accent */
+    --background: 0.18 0.01 260;
+    --foreground: 0.92 0.01 260;
+    --card: 0.22 0.01 260;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.22 0.01 260;
+    --popover-foreground: 0.92 0.01 260;
+    --primary: 0.78 0.16 70;
+    --primary-foreground: 0.15 0.01 260;
+    --secondary: 0.28 0.01 260;
+    --secondary-foreground: 0.85 0.01 260;
+    --muted: 0.26 0.01 260;
+    --muted-foreground: 0.58 0.01 260;
+    --accent: 0.32 0.02 260;
+    --accent-foreground: 0.92 0.01 260;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 0;
+    --border: 0.3 0.01 260;
+    --input: 0.28 0.01 260;
+    --ring: 0.78 0.16 70;
+    --radius: 0.75rem;
+    --chart-1: 0.78 0.16 70;
+    --chart-2: 0.65 0.14 200;
+    --chart-3: 0.72 0.18 145;
+    --chart-4: 0.68 0.16 310;
+    --chart-5: 0.6 0.14 40;
+    --sidebar: 0.14 0.01 260;
+    --sidebar-foreground: 0.88 0.01 260;
+    --sidebar-primary: 0.78 0.16 70;
+    --sidebar-primary-foreground: 0.15 0.01 260;
+    --sidebar-accent: 0.24 0.01 260;
+    --sidebar-accent-foreground: 0.88 0.01 260;
+    --sidebar-border: 0.22 0.01 260;
+    --sidebar-ring: 0.78 0.16 70;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .sidebar-gradient {
+    background: linear-gradient(
+      180deg,
+      oklch(0.14 0.01 260) 0%,
+      oklch(0.13 0.01 260) 100%
+    );
+  }
+  .chat-gradient {
+    background: linear-gradient(
+      180deg,
+      oklch(0.18 0.01 260) 0%,
+      oklch(0.17 0.01 260) 100%
+    );
+  }
+  .message-user {
+    background: oklch(0.28 0.02 260);
+  }
+  .message-ai {
+    background: transparent;
+  }
+  .glow-amber {
+    box-shadow: 0 0 20px oklch(0.78 0.16 70 / 0.15);
+  }
+  .thinking-dot {
+    animation: thinking-pulse 1.4s ease-in-out infinite;
+  }
+  .thinking-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .thinking-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes thinking-pulse {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
